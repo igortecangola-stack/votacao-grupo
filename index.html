@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Votação do Grupo</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f2f2f2;
+text-align:center;
+padding:20px;
+}
+
+.container{
+background:white;
+padding:20px;
+border-radius:10px;
+max-width:500px;
+margin:auto;
+}
+
+button{
+padding:12px 20px;
+margin:10px;
+font-size:16px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.arroz{
+background:green;
+color:white;
+}
+
+.funge{
+background:orange;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🍽️ Votação da comida do grupo</h2>
+
+<p>Escolha o que deseja comer</p>
+
+<button class="arroz" onclick="votar('arroz')">
+🍚 Arroz
+</button>
+
+<button class="funge" onclick="votar('funge')">
+🥣 Funge
+</button>
+
+<canvas id="grafico"></canvas>
+
+<p>Criado por: SEU NOME</p>
+
+</div>
+
+<script>
+
+let arroz = 0
+let funge = 0
+
+const ctx = document.getElementById('grafico')
+
+const chart = new Chart(ctx,{
+type:'pie',
+data:{
+labels:['Arroz','Funge'],
+datasets:[{
+data:[0,0]
+}]
+}
+})
+
+function votar(opcao){
+
+if(opcao=="arroz") arroz++
+if(opcao=="funge") funge++
+
+chart.data.datasets[0].data=[arroz,funge]
+chart.update()
+
+}
+
+</script>
+
+</body>
+
+</html>
